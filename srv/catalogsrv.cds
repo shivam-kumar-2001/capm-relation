@@ -9,11 +9,11 @@ service relationshipSRV {
 
 
 annotate relationship.SalesOrderHeader with @(UI: {
-    SelectionFields: [
+    SelectionFields        : [
         Name,
         Description
     ],
-    LineItem       : [
+    LineItem               : [
         {
             $Type: 'UI.DataField',
             Value: ID
@@ -27,7 +27,7 @@ annotate relationship.SalesOrderHeader with @(UI: {
             Value: Description
         }
     ],
-    HeaderInfo     : {
+    HeaderInfo             : {
         $Type         : 'UI.HeaderInfoType',
         TypeName      : 'Sales Order',
         TypeNamePlural: 'Sales Order',
@@ -40,7 +40,7 @@ annotate relationship.SalesOrderHeader with @(UI: {
             Value: Description
         }
     },
-    Facets         : [
+    Facets                 : [
         {
             $Type : 'UI.ReferenceFacet',
             Label : 'General Information',
@@ -54,18 +54,24 @@ annotate relationship.SalesOrderHeader with @(UI: {
 
         }
     ],
-    FieldGroup #GeneralInfo : {
-        Data : [
-            { $Type: 'UI.DataField', Value: Name,        Label: 'Order Name'  },
-            { $Type: 'UI.DataField', Value: Description, Label: 'Description' }
-        ]
-    }
+    FieldGroup #GeneralInfo: {Data: [
+        {
+            $Type: 'UI.DataField',
+            Value: Name,
+            Label: 'Order Name'
+        },
+        {
+            $Type: 'UI.DataField',
+            Value: Description,
+            Label: 'Description'
+        }
+    ]}
 
 });
 
 annotate relationship.SalesOrderItems with @(UI: {
-    SelectionFields: [Product],
-    LineItem       : [
+    SelectionFields              : [Product],
+    LineItem                     : [
         {
             $Type: 'UI.DataField',
             Value: ID
@@ -78,5 +84,34 @@ annotate relationship.SalesOrderItems with @(UI: {
             $Type: 'UI.DataField',
             Value: Quality
         }
-    ]
+    ],
+    Facets                       : [
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'General Information',
+            Target: '@UI.FieldGroup#GeneralInfo_Items'
+        }
+    ],
+    FieldGroup #GeneralInfo_Items: {Data: [
+        {
+            $Type: 'UI.DataField',
+            Value: ID,
+            Label: 'ID'
+        },
+        {
+            $Type: 'UI.DataField',
+            Value: HeaderID_ID,
+            Label: 'Description'
+        },
+        {
+            $Type: 'UI.DataField',
+            Value: Product,
+            Label: 'Product'
+        },
+        {
+            $Type: 'UI.DataField',
+            Value: Quality,
+            Label: 'Quality'
+        }
+    ]}
 });

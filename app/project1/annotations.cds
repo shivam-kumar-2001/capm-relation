@@ -1,0 +1,1 @@
+using relationshipSRV as service from '../../srv/catalogsrv';
